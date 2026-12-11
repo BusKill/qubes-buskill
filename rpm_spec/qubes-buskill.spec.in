@@ -10,8 +10,6 @@ BuildArch: noarch
 
 Source0: %{name}-%{version}.tar.gz
 
-BuildRequires: make
-
 Requires: qubes-buskill-dom0
 
 %description
@@ -29,11 +27,9 @@ This is simply a metapackage that depends on `qubes-buskill-dom0`.
 %prep
 %setup -q
 
-%install
-make install-meta DESTDIR=$RPM_BUILD_ROOT
-
 %files
-/usr/share/doc/buskill/README.md
+%license LICENSE
+%doc README.md
 
 %changelog
 @CHANGELOG@

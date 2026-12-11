@@ -43,6 +43,7 @@ make install-vm DESTDIR=$RPM_BUILD_ROOT SYSLIBDIR=/usr/lib
 %systemd_postun_with_restart buskill.service
 
 %files
+%license LICENSE
 /etc/buskill/buskill.lock.rules
 /etc/buskill/buskill.rules
 /etc/qubes-rpc/buskill.Disarm

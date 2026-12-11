@@ -109,6 +109,7 @@ print(','.join(supported_templatevms))
 fi
 
 %files
+%license LICENSE
 /etc/i3/config.d/buskill.conf
 /etc/qubes-rpc/buskill.selfDestruct
 /etc/qubes-rpc/buskill.setTriggerTo

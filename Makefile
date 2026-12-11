@@ -1,9 +1,6 @@
 SYSLIBDIR ?= /lib
 export SYSLIBDIR
 
-install-meta:
-	install -m 644 -D README.md $(DESTDIR)/usr/share/doc/buskill/README.md
-
 install-dom0:
 	install -m 644 -D buskill/dom0/buskill-disarm.desktop $(DESTDIR)/usr/share/applications/buskill-disarm.desktop
 	install -m 644 -D buskill/dom0/i3/buskill.conf $(DESTDIR)/etc/i3/config.d/buskill.conf
