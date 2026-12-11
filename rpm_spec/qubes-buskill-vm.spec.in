@@ -13,6 +13,10 @@ BuildRequires: make
 BuildRequires: systemd-rpm-macros
 
 Requires: gnome-icon-theme
+Requires: qubes-core-agent
+Requires: sudo
+Requires: systemd-udev
+Requires: /usr/bin/notify-send
 
 %description
 BusKill is a dead man's switch designed to protect your computer if it is
