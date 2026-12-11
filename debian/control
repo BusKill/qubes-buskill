@@ -9,7 +9,8 @@ Homepage: https://www.buskill.in/
 Package: qubes-buskill-vm
 Architecture: all
 Depends: ${misc:Depends}, gnome-icon-theme, libnotify-bin, qubes-core-agent, sudo, udev
-Description: BusKill is a dead man's switch designed to protect your computer
+Description: BusKill dead man's switch for Qubes OS
+ BusKill is a dead man's switch designed to protect your computer
  if it is physically seized. You connect one end of a USB cable to your laptop
  and attach the other end to your body (e.g. a belt loop). If someone snatches
  your laptop and runs, the cable disconnects and BusKill automatically triggers
