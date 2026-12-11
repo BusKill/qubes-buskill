@@ -175,6 +175,10 @@ manually.
 The same is applicable when a new interface qube is provisioned, e.g. switching
 from dom0 to sys-gui after the BusKill configuration has been deplyed.
 
+### Suspend
+
+The trigger is disabled while the computer suspends, because suspending detaches the USB controllers and removes every USB device.
+
 ### USB qube unresponsive or terminated
 
 The way BusKill operates is that when the cable is disconnected, the USB qube

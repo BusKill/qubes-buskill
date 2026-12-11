@@ -26,6 +26,8 @@ install-vm:
 	install -m 644 -D buskill/vm/buskill.service $(DESTDIR)$(SYSLIBDIR)/systemd/system/buskill.service
 	install -m 644 -D buskill/vm/80-buskill.preset $(DESTDIR)$(SYSLIBDIR)/systemd/system-preset/80-buskill.preset
 	install -m 755 -D buskill/vm/rpc/buskill.LockScreen $(DESTDIR)/etc/qubes-rpc/buskill.LockScreen
+	install -m 755 -D buskill/vm/suspend/buskill-pre.sh $(DESTDIR)/etc/qubes/suspend-pre.d/buskill.sh
+	install -m 755 -D buskill/vm/suspend/buskill-post.sh $(DESTDIR)/etc/qubes/suspend-post.d/buskill.sh
 	install -m 644 -D buskill/vm/buskill-disarm.desktop $(DESTDIR)/usr/share/applications/buskill-disarm.desktop
 	install -m 755 -D buskill/vm/buskill-set-trigger-to $(DESTDIR)/usr/bin/buskill-set-trigger-to
 

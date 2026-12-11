@@ -58,6 +58,21 @@ for _ in $(seq 30); do
 done
 [ -n "$triggered" ]
 
+# Check that the suspend hook disables the rule
+qvm-run -p -u root "$usbvm" /etc/qubes/suspend-pre.d/buskill.sh
+qvm-run -p "$usbvm" 'test ! -e /etc/udev/rules.d/buskill.rules'
+sleep 10
+start=$(date +%s)
+qvm-run -p -u root "$usbvm" 'modprobe vhci-hcd && modprobe -r vhci-hcd'
+sleep 10
+if sudo journalctl -u qubes-qrexec-policy-daemon --since "@$start" |
+    grep -E "buskill\.Trigger\+?: $usbvm -> " >/dev/null; then
+    echo "Error: buskill.Trigger called while suspending"
+    exit 1
+fi
+qvm-run -p -u root "$usbvm" /etc/qubes/suspend-post.d/buskill.sh
+qvm-run -p "$usbvm" 'test -L /etc/udev/rules.d/buskill.rules'
+
 buskill-disarm --quiet
 [ "$(cat /run/buskill/disarmed-until)" -gt "$(date +%s)" ]
 

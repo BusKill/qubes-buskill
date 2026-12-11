@@ -1,5 +1,7 @@
 etc/buskill/buskill.rules
 etc/qubes-rpc/buskill.LockScreen
+etc/qubes/suspend-post.d/buskill.sh
+etc/qubes/suspend-pre.d/buskill.sh
 lib/systemd/system-preset/80-buskill.preset
 lib/systemd/system/buskill.service
 usr/bin/buskill-disarm
