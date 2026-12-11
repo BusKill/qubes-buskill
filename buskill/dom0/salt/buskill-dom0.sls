@@ -1,5 +1,7 @@
 {% set usb_vms = salt['cmd.run_stdout']('/usr/bin/buskill-list-usb-qubes').split() %}
 {% set guivm = salt['cmd.run']('qubes-prefs default_guivm') | trim %}
+{% set dom0_user = salt['group.info']('qubes')['members'][0] %}
+{% set dom0_home = salt['user.info'](dom0_user)['home'] %}
 
 {% if not usb_vms %}
 buskill-no-usb-qube:
@@ -26,8 +28,8 @@ buskill-set-default-trigger:
 buskill-setup-xfce-shortcut:
   cmd.run:
     - name: |
-        USER_UID=$(id -u user 2>/dev/null)
-        runuser -l user -c "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${USER_UID}/bus \
+        USER_UID=$(id -u {{ dom0_user }} 2>/dev/null)
+        runuser -l {{ dom0_user }} -c "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${USER_UID}/bus \
             xfconf-query --create -c xfce4-keyboard-shortcuts -t string \
             -p '/commands/custom/<Primary><Shift>f' \
             -s 'gtk-launch buskill-disarm'" 2>/dev/null || true
@@ -35,10 +37,10 @@ buskill-setup-xfce-shortcut:
 buskill-setup-kde-shortcut:
   cmd.run:
     - name: |
-        USER_UID=$(id -u user 2>/dev/null)
+        USER_UID=$(id -u {{ dom0_user }} 2>/dev/null)
         for kwriteconfig in kwriteconfig6 kwriteconfig5; do
             if command -v "${kwriteconfig}" >/dev/null 2>&1; then
-                runuser -l user -c "${kwriteconfig} --file kglobalshortcutsrc \
+                runuser -l {{ dom0_user }} -c "${kwriteconfig} --file kglobalshortcutsrc \
                     --group buskill-disarm.desktop \
                     --key _launch 'Ctrl+Shift+F,none,Disarm BusKill'" 2>/dev/null || true
                 break
@@ -48,8 +50,8 @@ buskill-setup-kde-shortcut:
 buskill-setup-i3-shortcut:
   cmd.run:
     - name: |
-        USER_UID=$(id -u user 2>/dev/null)
-        I3_CONF="/home/user/.config/i3/config"
+        USER_UID=$(id -u {{ dom0_user }} 2>/dev/null)
+        I3_CONF="{{ dom0_home }}/.config/i3/config"
         if [ -f "${I3_CONF}" ] && ! grep -qF "include /etc/i3/config.d/" "${I3_CONF}"; then
             printf '\ninclude /etc/i3/config.d/*.conf\n' >> "${I3_CONF}"
         fi
