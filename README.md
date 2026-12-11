@@ -27,7 +27,7 @@ The following packages are built:
   setting up the USB qube via Salt.
 - `qubes-buskill-vm`: files for TemplateVMs (the USB qube and interface qubes):
   the BusKill service, udev rules, and trigger scripts,
-- `buskill`: metapackage that depends on `qubes-buskill-dom0`
+- `qubes-buskill`: metapackage that depends on `qubes-buskill-dom0`
 
 ## Installation
 
@@ -43,7 +43,7 @@ to enable it in dom0 before proceeding.
 Run the command:
 
 ```shell
-sudo qubes-dom0-update buskill
+sudo qubes-dom0-update qubes-buskill
 ```
 
 The post-install script will:
@@ -180,7 +180,7 @@ configuration may override the disarm hotkey. For example:
 - the BusKill configuration has been overwritten and disarm hotkey isn't
   present
 
-If this happens, either reinstall the `buskill` package or setup the hotkey
+If this happens, either reinstall the `qubes-buskill` package or setup the hotkey
 manually.
 
 The same is applicable when a new interface qube is provisioned, e.g. switching
@@ -207,7 +207,7 @@ memory and VCPUs) to partially mitigate the issue.
 Run in dom0:
 
 ```shell
-sudo dnf remove -y buskill
+sudo dnf remove -y qubes-buskill
 ```
 
 The pre-uninstall script disables the BusKill Salt top file, applies the

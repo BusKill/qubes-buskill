@@ -1,12 +1,12 @@
 host:
   rpm:
     build:
-    - rpm_spec/buskill-dom0.spec
-    - rpm_spec/buskill.spec
+    - rpm_spec/qubes-buskill-dom0.spec
+    - rpm_spec/qubes-buskill.spec
 vm:
   rpm:
     build:
-    - rpm_spec/buskill-vm.spec
+    - rpm_spec/qubes-buskill-vm.spec
   deb:
     build:
     - debian

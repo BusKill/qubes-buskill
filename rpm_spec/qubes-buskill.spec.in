@@ -1,4 +1,4 @@
-Name: buskill
+Name: qubes-buskill
 Version: @VERSION@
 Release: @REL@%{?dist}
 
