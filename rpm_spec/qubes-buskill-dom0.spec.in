@@ -47,7 +47,6 @@ qubesctl() { command qubesctl "$@" | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | fold -s 
 
 USB_QUBE=$(/usr/bin/buskill-get-usb-qube)
 for file in \
-    /etc/qubes/policy.d/80-buskill.policy \
     /usr/share/applications/buskill-disarm.desktop \
     /usr/bin/buskill-selfdestruct \
     /usr/bin/buskill-set-trigger-to; do

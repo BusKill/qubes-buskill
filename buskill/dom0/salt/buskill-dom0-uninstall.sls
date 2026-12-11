@@ -5,6 +5,10 @@ buskill-unset-on-{{ usb_vm }}:
   cmd.run:
     - name: qvm-service --unset {{ usb_vm }} buskill
 
+buskill-untag-{{ usb_vm }}:
+  cmd.run:
+    - name: qvm-tags {{ usb_vm }} del buskill
+
 {% if guivm == 'dom0' %}
 buskill-remove-xfce-shortcut:
   cmd.run:
