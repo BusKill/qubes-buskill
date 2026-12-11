@@ -116,7 +116,7 @@ fi
 /srv/salt/buskill.sls
 /srv/salt/buskill.top
 /usr/bin/buskill-disarm
-/usr/bin/buskill-get-usb-qube
+/usr/bin/buskill-list-usb-qubes
 /usr/bin/buskill-lock-screens
 /usr/bin/buskill-selfdestruct
 /usr/bin/buskill-selfdestruct-diag

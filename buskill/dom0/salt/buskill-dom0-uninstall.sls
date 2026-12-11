@@ -1,6 +1,7 @@
-{% set usb_vm = salt['cmd.run']('/usr/bin/buskill-get-usb-qube') | trim %}
+{% set usb_vms = salt['cmd.run_stdout']('qvm-ls --tags buskill --raw-list').split() %}
 {% set guivm = salt['cmd.run']('qubes-prefs default_guivm') | trim %}
 
+{% for usb_vm in usb_vms %}
 buskill-unset-on-{{ usb_vm }}:
   cmd.run:
     - name: qvm-service --unset {{ usb_vm }} buskill
@@ -8,6 +9,7 @@ buskill-unset-on-{{ usb_vm }}:
 buskill-untag-{{ usb_vm }}:
   cmd.run:
     - name: qvm-tags {{ usb_vm }} del buskill
+{% endfor %}
 
 {% if guivm == 'dom0' %}
 buskill-remove-xfce-shortcut:

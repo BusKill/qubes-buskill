@@ -163,18 +163,18 @@ XARGS_BIN="${UTIL_PATH[xargs]:-}"
 log "3. USB VM CONNECTIVITY"
 
 if [[ -z "${USB_VM}" ]]; then
-  # Try buskill-get-usb-qube first
-  if command -v buskill-get-usb-qube ; then
-    USB_VM="$(buskill-get-usb-qube)" || USB_VM=""
-    [[ -n "${USB_VM}" ]] && log "Auto-detected USB VM via buskill-get-usb-qube: ${USB_VM}"
+  # Try the buskill tag first
+  if command -v qvm-ls ; then
+    USB_VM="$(qvm-ls --tags buskill --raw-list | head -1)" || USB_VM=""
+    [[ -n "${USB_VM}" ]] && log "Auto-detected USB VM via qvm-ls --tags buskill: ${USB_VM}"
   fi
 fi
 
 if [[ -z "${USB_VM}" ]]; then
-  # Fall back to first @tag:buskill VM
-  if command -v qvm-ls ; then
-    USB_VM="$(qvm-ls --tags buskill --raw-list | head -1)" || USB_VM=""
-    [[ -n "${USB_VM}" ]] && log "Auto-detected USB VM via qvm-ls --tags buskill: ${USB_VM}"
+  # Fall back to the first qube with a USB controller
+  if command -v buskill-list-usb-qubes ; then
+    USB_VM="$(buskill-list-usb-qubes | head -1)" || USB_VM=""
+    [[ -n "${USB_VM}" ]] && log "Auto-detected USB VM via buskill-list-usb-qubes: ${USB_VM}"
   fi
 fi
 

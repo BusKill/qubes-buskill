@@ -10,7 +10,7 @@ install-dom0:
 	install -m 755 -D buskill/dom0/rpc/buskill.Disarm $(DESTDIR)/etc/qubes-rpc/buskill.Disarm
 	install -m 755 -D buskill/dom0/rpc/buskill.setTriggerTo $(DESTDIR)/etc/qubes-rpc/buskill.setTriggerTo
 	install -m 755 -D buskill/dom0/buskill-disarm $(DESTDIR)/usr/bin/buskill-disarm
-	install -m 755 -D buskill/dom0/buskill-get-usb-qube $(DESTDIR)/usr/bin/buskill-get-usb-qube
+	install -m 755 -D buskill/dom0/buskill-list-usb-qubes $(DESTDIR)/usr/bin/buskill-list-usb-qubes
 	install -m 755 -D buskill/dom0/buskill-lock-screens $(DESTDIR)/usr/bin/buskill-lock-screens
 	install -m 755 -D buskill/dom0/buskill-selfdestruct $(DESTDIR)/usr/bin/buskill-selfdestruct
 	install -m 644 -D buskill/dom0/salt/buskill.sls $(DESTDIR)/srv/salt/buskill.sls

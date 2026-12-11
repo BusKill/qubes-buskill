@@ -1,6 +1,13 @@
-{% set usb_vm = salt['cmd.run']('/usr/bin/buskill-get-usb-qube') | trim %}
+{% set usb_vms = salt['cmd.run_stdout']('/usr/bin/buskill-list-usb-qubes').split() %}
 {% set guivm = salt['cmd.run']('qubes-prefs default_guivm') | trim %}
 
+{% if not usb_vms %}
+buskill-no-usb-qube:
+  test.fail_without_changes:
+    - name: No single USB qube found. Add the 'buskill' tag to the one to use.
+{% endif %}
+
+{% for usb_vm in usb_vms %}
 buskill-enable-on-{{ usb_vm }}:
   cmd.run:
     - name: qvm-service {{ usb_vm }} buskill on
@@ -8,6 +15,7 @@ buskill-enable-on-{{ usb_vm }}:
 buskill-tag-{{ usb_vm }}:
   cmd.run:
     - name: qvm-tags {{ usb_vm }} add buskill
+{% endfor %}
 
 buskill-set-default-trigger:
   cmd.run:
