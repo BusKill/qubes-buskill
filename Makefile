@@ -5,7 +5,7 @@ install-dom0:
 	install -m 644 -D buskill/dom0/buskill-disarm.desktop $(DESTDIR)/usr/share/applications/buskill-disarm.desktop
 	install -m 644 -D buskill/dom0/i3/buskill.conf $(DESTDIR)/etc/i3/config.d/buskill.conf
 	install -m 644 -D buskill/dom0/policy/80-buskill.policy $(DESTDIR)/etc/qubes/policy.d/80-buskill.policy
-	install -m 755 -D buskill/dom0/rpc/qubes.HostState.Set $(DESTDIR)/etc/qubes-rpc/qubes.HostState.Set
+	install -m 755 -D buskill/dom0/rpc/buskill.HostState $(DESTDIR)/etc/qubes-rpc/buskill.HostState
 	install -m 755 -D buskill/dom0/rpc/buskill.selfDestruct $(DESTDIR)/etc/qubes-rpc/buskill.selfDestruct
 	install -m 755 -D buskill/dom0/rpc/buskill.setTriggerTo $(DESTDIR)/etc/qubes-rpc/buskill.setTriggerTo
 	install -m 755 -D buskill/dom0/buskill-get-usb-qube $(DESTDIR)/usr/bin/buskill-get-usb-qube
@@ -25,7 +25,7 @@ install-vm:
 	install -m 644 -D buskill/vm/udev-rules/buskill.lock.rules $(DESTDIR)/etc/buskill/buskill.lock.rules
 	install -m 644 -D buskill/vm/buskill.service $(DESTDIR)$(SYSLIBDIR)/systemd/system/buskill.service
 	install -m 644 -D buskill/vm/80-buskill.preset $(DESTDIR)$(SYSLIBDIR)/systemd/system-preset/80-buskill.preset
-	install -m 755 -D buskill/vm/rpc/qubes.LockScreen $(DESTDIR)/etc/qubes-rpc/qubes.LockScreen
+	install -m 755 -D buskill/vm/rpc/buskill.LockScreen $(DESTDIR)/etc/qubes-rpc/buskill.LockScreen
 	install -m 755 -D buskill/vm/rpc/buskill.Disarm $(DESTDIR)/etc/qubes-rpc/buskill.Disarm
 	install -m 644 -D buskill/vm/rpc/buskill.Disarm.config $(DESTDIR)/etc/qubes/rpc-config/buskill.Disarm
 	install -m 644 -D buskill/vm/buskill-disarm.desktop $(DESTDIR)/usr/share/applications/buskill-disarm.desktop

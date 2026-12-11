@@ -113,9 +113,9 @@ fi
 %dir /etc/i3
 %dir /etc/i3/config.d
 /etc/i3/config.d/buskill.conf
+/etc/qubes-rpc/buskill.HostState
 /etc/qubes-rpc/buskill.selfDestruct
 /etc/qubes-rpc/buskill.setTriggerTo
-/etc/qubes-rpc/qubes.HostState.Set
 /etc/qubes/policy.d/80-buskill.policy
 /srv/salt/buskill-dom0-uninstall.sls
 /srv/salt/buskill-dom0.sls

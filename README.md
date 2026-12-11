@@ -151,7 +151,7 @@ laptop**) if your laptop is configured without LUKS FDE.
 Various notifications may pop-up about denied RPCs:
 - `Denied admin.vm.List from fedora-43-xfce to dom0`: during the installation
   process,
-- `Denied qubes.Lockscreen+lock-screen from sys-usb to sys-gui`: during the
+- `Denied buskill.LockScreen+lock-screen from sys-usb to sys-gui`: during the
   dead man's switch disconnecting
 
 These are typically harmless, and appear due to not granting the permission to

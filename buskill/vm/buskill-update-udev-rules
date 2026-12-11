@@ -26,10 +26,10 @@ case "${BUSKILL_TRIGGER}" in
     BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/buskill-lock-interface-qubes.sh"'
     ;;
   soft-shutdown)
-    BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/qrexec-client-vm @default qubes.HostState.Set+soft-shutdown"'
+    BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/qrexec-client-vm @default buskill.HostState+soft-shutdown"'
     ;;
   hard-reboot)
-    BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/qrexec-client-vm @default qubes.HostState.Set+hard-reboot"'
+    BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/qrexec-client-vm @default buskill.HostState+hard-reboot"'
     ;;
   self-destruct)
     BUSKILL_UDEV_RULE='ACTION=="remove", SUBSYSTEM=="usb", RUN+="/usr/bin/qrexec-client-vm dom0 buskill.selfDestruct"'

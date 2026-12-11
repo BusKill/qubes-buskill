@@ -2,7 +2,7 @@ etc/buskill/buskill.lock.rules
 etc/buskill/buskill.rules
 etc/qubes-rpc/buskill.Disarm
 etc/qubes/rpc-config/buskill.Disarm
-etc/qubes-rpc/qubes.LockScreen
+etc/qubes-rpc/buskill.LockScreen
 lib/systemd/system-preset/80-buskill.preset
 lib/systemd/system/buskill.service
 usr/bin/buskill-disarm.sh

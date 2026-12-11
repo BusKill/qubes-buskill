@@ -1,7 +1,7 @@
-qubes.HostState.Set * @USB_VM@ @default allow target=@adminvm
-qubes.LockScreen * @USB_VM@ sys-gui allow autostart=no
-qubes.LockScreen * @USB_VM@ sys-gui-vnc allow autostart=no
-qubes.LockScreen * @USB_VM@ sys-gui-gpu allow autostart=no
+buskill.HostState * @USB_VM@ @default allow target=@adminvm
+buskill.LockScreen * @USB_VM@ sys-gui allow autostart=no
+buskill.LockScreen * @USB_VM@ sys-gui-vnc allow autostart=no
+buskill.LockScreen * @USB_VM@ sys-gui-gpu allow autostart=no
 buskill.selfDestruct * @USB_VM@ dom0 allow
 buskill.setTriggerTo * sys-gui dom0 allow
 buskill.setTriggerTo * sys-gui-vnc dom0 allow

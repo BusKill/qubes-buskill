@@ -53,7 +53,7 @@ make install-vm DESTDIR=$RPM_BUILD_ROOT SYSLIBDIR=/usr/lib
 /etc/buskill/buskill.rules
 /etc/qubes-rpc/buskill.Disarm
 /etc/qubes/rpc-config/buskill.Disarm
-/etc/qubes-rpc/qubes.LockScreen
+/etc/qubes-rpc/buskill.LockScreen
 /usr/bin/buskill-disarm.sh
 /usr/bin/buskill-lock-interface-qubes.sh
 /usr/bin/buskill-set-trigger-to
