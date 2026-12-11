@@ -3,8 +3,8 @@ Upstream-Name: qubes-buskill-vm
 Source: https://www.buskill.in/
 
 Files: *
-Copyright: 2020-2022 Michael Altfield and the BusKill Team <releases@buskill.in>
-License: GPL-3
+Copyright: 2020-2026 Michael Altfield, Kamil Aronowski and the BusKill Team <releases@buskill.in>
+License: GPL-3+
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
  the Free Software Foundation; version 3 dated June, 2007,

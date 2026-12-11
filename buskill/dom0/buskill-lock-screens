@@ -1,0 +1,15 @@
+#!/bin/bash
+
+loginctl lock-sessions &
+
+# The default GUI qube may have no running client
+guivms=$(qubes-prefs default_guivm; qvm-ls --running --raw-data --fields guivm)
+
+while read -r guivm; do
+    case "${guivm}" in
+    dom0 | - | '') continue ;;
+    esac
+    qvm-run --no-gui --no-autostart --service -- "${guivm}" buskill.LockScreen &
+done < <(sort -u <<<"$guivms")
+
+wait

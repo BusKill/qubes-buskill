@@ -1,4 +1,4 @@
-Name: buskill
+Name: qubes-buskill
 Version: @VERSION@
 Release: @REL@%{?dist}
 
@@ -10,9 +10,7 @@ BuildArch: noarch
 
 Source0: %{name}-%{version}.tar.gz
 
-BuildRequires: make
-
-Requires: qubes-buskill-dom0
+Requires: qubes-buskill-dom0 = %{version}-%{release}
 
 %description
 BusKill is a dead man's switch designed to protect your computer if it is
@@ -29,11 +27,9 @@ This is simply a metapackage that depends on `qubes-buskill-dom0`.
 %prep
 %setup -q
 
-%install
-make install-meta DESTDIR=$RPM_BUILD_ROOT
-
 %files
-/usr/share/doc/buskill/README.md
+%license LICENSE
+%doc README.md
 
 %changelog
 @CHANGELOG@

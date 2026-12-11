@@ -1,0 +1,66 @@
+Name: qubes-buskill-dom0
+Version: @VERSION@
+Release: @REL@%{?dist}
+
+Summary: Qubes BusKill package for dom0
+License: GPL-3.0-or-later AND LGPL-2.1-or-later
+URL: https://www.buskill.in/
+
+Source0: %{name}-%{version}.tar.gz
+
+BuildArch: noarch
+BuildRequires: make
+BuildRequires: systemd-rpm-macros
+
+Requires: python3-qubesadmin
+Requires: qubes-core-admin-client
+Requires: qubes-mgmt-salt-dom0
+Requires: /usr/bin/notify-send
+
+%description
+BusKill is a dead man's switch designed to protect your computer if it is
+physically seized. You connect one end of a USB cable to your laptop and attach
+the other end to your body (e.g. a belt loop). If someone snatches your laptop
+and runs, the cable disconnects and BusKill automatically triggers a security
+response: locking the screen, rebooting, or destroying encryption keys, before
+an attacker can access your data.
+
+For more information about BusKill, visit https://www.buskill.in/.
+
+This package contains files for dom0: RPC endpoints, policy, desktop shortcuts,
+keyboard bindings for disarming BusKill, and Salt states to set up dom0, the
+USB qube and templates.
+
+%prep
+%setup -q
+
+%install
+make install-dom0 DESTDIR=$RPM_BUILD_ROOT
+
+%post
+%tmpfiles_create %{_tmpfilesdir}/buskill.conf
+
+%files
+%license LICENSE
+%dir /etc/i3
+%dir /etc/i3/config.d
+/etc/i3/config.d/buskill.conf
+/etc/qubes-rpc/buskill.Disarm
+/etc/qubes-rpc/buskill.Trigger
+/etc/qubes-rpc/buskill.setTriggerTo
+/etc/qubes/policy.d/80-buskill.policy
+/srv/salt/buskill-dom0-uninstall.sls
+/srv/salt/buskill-dom0.sls
+/srv/salt/buskill-uninstall.sls
+/srv/salt/buskill.sls
+/usr/bin/buskill-disarm
+/usr/bin/buskill-list-usb-qubes
+/usr/bin/buskill-lock-screens
+/usr/bin/buskill-selfdestruct
+/usr/bin/buskill-selfdestruct-diag
+/usr/bin/buskill-set-trigger-to
+/usr/share/applications/buskill-disarm.desktop
+%{_tmpfilesdir}/buskill.conf
+
+%changelog
+@CHANGELOG@
