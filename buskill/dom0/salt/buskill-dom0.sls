@@ -1,4 +1,4 @@
-{% set usb_vm = pillar.get('usb_vm') or salt['cmd.run']('/usr/bin/buskill-get-usb-qube') | trim %}
+{% set usb_vm = salt['cmd.run']('/usr/bin/buskill-get-usb-qube') | trim %}
 {% set guivm = salt['cmd.run']('qubes-prefs default_guivm') | trim %}
 
 buskill-enable-on-{{ usb_vm }}:
@@ -9,10 +9,10 @@ buskill-tag-{{ usb_vm }}:
   cmd.run:
     - name: qvm-tags {{ usb_vm }} add buskill
 
-buskill-set-default-trigger-on-{{ usb_vm }}:
+buskill-set-default-trigger:
   cmd.run:
-    - name: qvm-features {{ usb_vm }} vm-config.buskill-trigger lock-screen
-    - unless: qvm-features {{ usb_vm }} vm-config.buskill-trigger
+    - name: qvm-features dom0 buskill-trigger lock-screen
+    - unless: qvm-features dom0 buskill-trigger
 
 {% if guivm == 'dom0' %}
 buskill-setup-xfce-shortcut:

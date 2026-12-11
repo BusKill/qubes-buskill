@@ -14,7 +14,6 @@ BuildRequires: systemd-rpm-macros
 
 Requires: gnome-icon-theme
 Requires: qubes-core-agent
-Requires: sudo
 Requires: systemd-udev
 Requires: /usr/bin/notify-send
 
@@ -29,7 +28,7 @@ an attacker can access your data.
 For more information about BusKill, visit https://www.buskill.in/.
 
 This package contains files for TemplateVMs (the USB qube and interface qubes):
-the BusKill service, udev rules, and trigger scripts
+the BusKill service, udev rule, and helper scripts
 
 %prep
 %setup -q
@@ -49,15 +48,10 @@ make install-vm DESTDIR=$RPM_BUILD_ROOT SYSLIBDIR=/usr/lib
 %files
 %license LICENSE
 %dir /etc/buskill
-/etc/buskill/buskill.lock.rules
 /etc/buskill/buskill.rules
-/etc/qubes-rpc/buskill.Disarm
-/etc/qubes/rpc-config/buskill.Disarm
 /etc/qubes-rpc/buskill.LockScreen
-/usr/bin/buskill-disarm.sh
-/usr/bin/buskill-lock-interface-qubes.sh
+/usr/bin/buskill-disarm
 /usr/bin/buskill-set-trigger-to
-/usr/bin/buskill-update-udev-rules
 /usr/lib/systemd/system-preset/80-buskill.preset
 /usr/lib/systemd/system/buskill.service
 /usr/share/applications/buskill-disarm.desktop

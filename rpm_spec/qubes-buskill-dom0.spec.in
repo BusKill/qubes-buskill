@@ -10,10 +10,12 @@ Source0: %{name}-%{version}.tar.gz
 
 BuildArch: noarch
 BuildRequires: make
+BuildRequires: systemd-rpm-macros
 
 Requires: python3-qubesadmin
 Requires: qubes-core-admin-client
 Requires: qubes-mgmt-salt-dom0
+Requires: /usr/bin/notify-send
 
 %description
 BusKill is a dead man's switch designed to protect your computer if it is
@@ -45,16 +47,10 @@ make install-dom0 DESTDIR=$RPM_BUILD_ROOT
 # - "[A-Za-z]": final byte identifying the sequence type
 qubesctl() { command qubesctl "$@" | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | fold -s -w 78; return ${PIPESTATUS[0]}; }
 
-USB_QUBE=$(/usr/bin/buskill-get-usb-qube)
-for file in \
-    /usr/share/applications/buskill-disarm.desktop \
-    /usr/bin/buskill-selfdestruct \
-    /usr/bin/buskill-set-trigger-to; do
-    sed -i "s/@USB_VM@/${USB_QUBE}/g" "$file"
-done
+%tmpfiles_create %{_tmpfilesdir}/buskill.conf
 
 qubesctl top.enable buskill || exit 1
-qubesctl state.apply buskill-dom0 pillar="{\"usb_vm\": \"${USB_QUBE}\"}" || exit 1
+qubesctl state.apply buskill-dom0 || exit 1
 
 # Target specifically Debian and Fedora TemplateVMs. This could also be done
 # directly in buskill.sls, but would require starting management VMs even for
@@ -70,14 +66,14 @@ supported_templatevms = [vm.name for vm in qapp.domains.values()
 print(','.join(supported_templatevms))
 ")
 if [ -n "$SUPPORTED_TEMPLATEVMS" ]; then
-    qubesctl --skip-dom0 --targets "$SUPPORTED_TEMPLATEVMS" state.apply buskill pillar="{\"usb_vm\": \"${USB_QUBE}\"}" || exit 1
+    qubesctl --skip-dom0 --targets "$SUPPORTED_TEMPLATEVMS" state.apply buskill || exit 1
 else
     echo "BusKill requires that a Debian or Fedora TemplateVM is installed."
     echo "Install it first, then reinstall BusKill again."
     exit 1
 fi
 
-echo "BusKill installation complete. Restart the \"${USB_QUBE}\" qube and your interface qubes or reboot your computer for the changes to take effect." | fmt -w 72
+echo "BusKill installation complete. Restart your USB qube and your interface qubes or reboot your computer for the changes to take effect." | fmt -w 72
 
 %preun
 # Do this only on removal, but not when upgrading.
@@ -86,8 +82,6 @@ echo "BusKill installation complete. Restart the \"${USB_QUBE}\" qube and your i
 if [ $1 -eq 0 ]; then
     # qubesctl wrapper; see %post for details
     qubesctl() { command qubesctl "$@" | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | fold -s -w 78; return ${PIPESTATUS[0]}; }
-
-    USB_QUBE=$(/usr/bin/buskill-get-usb-qube)
 
     qubesctl top.disable buskill
     qubesctl state.apply buskill-dom0-uninstall
@@ -112,8 +106,8 @@ fi
 %dir /etc/i3
 %dir /etc/i3/config.d
 /etc/i3/config.d/buskill.conf
-/etc/qubes-rpc/buskill.HostState
-/etc/qubes-rpc/buskill.selfDestruct
+/etc/qubes-rpc/buskill.Disarm
+/etc/qubes-rpc/buskill.Trigger
 /etc/qubes-rpc/buskill.setTriggerTo
 /etc/qubes/policy.d/80-buskill.policy
 /srv/salt/buskill-dom0-uninstall.sls
@@ -121,11 +115,14 @@ fi
 /srv/salt/buskill-uninstall.sls
 /srv/salt/buskill.sls
 /srv/salt/buskill.top
+/usr/bin/buskill-disarm
 /usr/bin/buskill-get-usb-qube
+/usr/bin/buskill-lock-screens
 /usr/bin/buskill-selfdestruct
+/usr/bin/buskill-selfdestruct-diag
 /usr/bin/buskill-set-trigger-to
 /usr/share/applications/buskill-disarm.desktop
-/usr/bin/buskill-selfdestruct-diag
+%{_tmpfilesdir}/buskill.conf
 
 %changelog
 @CHANGELOG@

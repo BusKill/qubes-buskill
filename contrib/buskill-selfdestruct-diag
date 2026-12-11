@@ -186,10 +186,13 @@ else
   run_check "VM '${USB_VM}' is running" \
     bash -c "qvm-ls --running --raw-list | grep -Fx '${USB_VM}'"
 
-  run_check "buskill-lock-interface-qubes.sh present in ${USB_VM}" \
+  run_check "BusKill udev rule active in ${USB_VM}" \
     "${UTIL_PATH[qvm-run]:-qvm-run}" --no-gui --pass-io "${USB_VM}" \
-      '[ -f /usr/bin/buskill-lock-interface-qubes.sh ] && echo OK'
+      '[ -e /etc/udev/rules.d/buskill.rules ] && echo OK'
 fi
+
+run_check "buskill-lock-screens present in dom0" \
+  bash -c "command -v buskill-lock-screens"
 
 ############################
 # 4. SYSRQ POWER-OFF CHECK #

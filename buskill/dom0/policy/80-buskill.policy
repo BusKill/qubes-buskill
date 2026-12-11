@@ -1,11 +1,7 @@
-buskill.HostState * @tag:buskill @default allow target=@adminvm
-buskill.LockScreen * @tag:buskill sys-gui allow autostart=no
-buskill.LockScreen * @tag:buskill sys-gui-vnc allow autostart=no
-buskill.LockScreen * @tag:buskill sys-gui-gpu allow autostart=no
-buskill.selfDestruct * @tag:buskill dom0 allow
-buskill.setTriggerTo * sys-gui dom0 allow
-buskill.setTriggerTo * sys-gui-vnc dom0 allow
-buskill.setTriggerTo * sys-gui-gpu dom0 allow
-buskill.Disarm * sys-gui @tag:buskill allow autostart=no
-buskill.Disarm * sys-gui-vnc @tag:buskill allow autostart=no
-buskill.Disarm * sys-gui-gpu @tag:buskill allow autostart=no
+buskill.Trigger      *  @tag:buskill  @adminvm  allow
+buskill.Disarm       *  sys-gui       @adminvm  allow
+buskill.Disarm       *  sys-gui-gpu   @adminvm  allow
+buskill.Disarm       *  sys-gui-vnc   @adminvm  allow
+buskill.setTriggerTo *  sys-gui       @adminvm  allow
+buskill.setTriggerTo *  sys-gui-gpu   @adminvm  allow
+buskill.setTriggerTo *  sys-gui-vnc   @adminvm  allow

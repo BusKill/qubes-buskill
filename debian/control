@@ -8,7 +8,7 @@ Homepage: https://www.buskill.in/
 
 Package: qubes-buskill-vm
 Architecture: all
-Depends: ${misc:Depends}, gnome-icon-theme, libnotify-bin, qubes-core-agent, sudo, udev
+Depends: ${misc:Depends}, gnome-icon-theme, libnotify-bin, qubes-core-agent, udev
 Description: BusKill dead man's switch for Qubes OS
  BusKill is a dead man's switch designed to protect your computer
  if it is physically seized. You connect one end of a USB cable to your laptop
@@ -20,4 +20,4 @@ Description: BusKill dead man's switch for Qubes OS
  For more information about BusKill, visit https://www.buskill.in/.
  .
  This package contains files for TemplateVMs (the USB qube and interface
- qubes): the BusKill service, udev rules, and trigger scripts
+ qubes): the BusKill service, udev rule, and helper scripts

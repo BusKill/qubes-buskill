@@ -25,11 +25,6 @@ for util in cryptsetup ls cp mv ln mkdir mount cat grep echo awk head lsblk od c
   export ${var^^}=`${WHICH} ${util}` || echo "ERROR: Unable to find ${util}"
 done
 
-if [[ "$(${QVM_RUN} --no-gui --pass-io @USB_VM@ '[ -f /usr/bin/buskill-lock-interface-qubes.sh ] && echo OK')" != "OK" ]]; then
-  ${ECHO} "ERROR: Unable to find script to lock all interface qubes"
-  exit 1
-fi
- 
 CHROOT_PATH='/dev/shm/buskill/chroot'
 DIE_SCRIPT='/usr/bin/die.sh'
  
@@ -70,7 +65,7 @@ ${NOHUP} ${SLEEP} 62 && shutdown -h now &
 ###############
  
 # first action: lock the screen!
-${QVM_RUN} --no-gui --pass-io @USB_VM@ '/usr/bin/buskill-lock-interface-qubes.sh' &
+/usr/bin/buskill-lock-screens &
  
 ################
 # KILL ALL VMs #

@@ -14,10 +14,9 @@ For more information about BusKill, visit https://www.buskill.in/.
 ## What is this repository?
 
 This repository provides files to build the Qubes OS packages that integrate
-BusKill into the Qubes security model. BusKill runs inside the USB qube
-(detected during the installation phase) so that udev events generated when the
-cable disconnects are handled in an isolated domain. The trigger communicates
-back to dom0 via Qubes RPC to take the configured action.
+BusKill into the Qubes security model.
+BusKill runs inside the USB qube so that udev events generated when the cable disconnects are handled in an isolated domain.
+The USB qube only notifies dom0 via Qubes RPC, and dom0 runs the trigger it is configured with.
 
 The following packages are built:
 
@@ -26,7 +25,7 @@ The following packages are built:
   well as orchestration of the installation across dom0, TemplateVMs, and
   setting up the USB qube via Salt.
 - `qubes-buskill-vm`: files for TemplateVMs (the USB qube and interface qubes):
-  the BusKill service, udev rules, and trigger scripts,
+  the BusKill service, udev rule, and helper scripts,
 - `qubes-buskill`: metapackage that depends on `qubes-buskill-dom0`
 
 ## Installation
@@ -63,6 +62,7 @@ A keyboard shortcut (`Ctrl+Shift+F`) is registered in dom0 to temporarily
 disarm BusKill for 30 seconds - for example, when you need to unplug and replug
 a USB device intentionally. The shortcut is configured for XFCE, KDE Plasma,
 and i3wm during package installation.
+During this window, dom0 only locks the screen, whatever the configured trigger.
 
 ## Configuring the trigger
 
@@ -85,21 +85,10 @@ Example:
 buskill-set-trigger-to soft-shutdown
 ```
 
-The change is applied immediately\* and persists across your USB qube reboots,
-even if it's a named disposable, [like sys-usb is by
-default](https://doc.qubes-os.org/en/r4.3/user/downloading-installing-upgrading/installation-guide.html#main-configuration).
-There's no need to reconfigure anything manually. The selected trigger persists
-after BusKill is uninstalled - this is intentional, so a reinstallation to
-reconfigure BusKill to use a different interface qube, doesn't unintentionally
-reset the trigger.
-
-\* Exception: if your USB qube is shut down when running the command, it will
-start automatically, which will take a few seconds.
-
-**Warning**: The `buskill.rules` file is the *active* trigger configuration.
-The `buskill.lock.rules` file is swapped in temporarily during the 30-second
-disarm window and always uses the lock-screen trigger regardless of your
-permanent configuration.
+The trigger is stored as the `buskill-trigger` feature of dom0 and read each time the cable disconnects.
+The change is applied immediately and the USB qube cannot change it.
+The selected trigger persists after BusKill is uninstalled.
+This is intentional, so a reinstallation doesn't reset the trigger.
 
 **Warning**: BusKill will trigger on the removal of **any** USB device, e.g. a
 flash drive, mouse or keyboard. It's recommended that:
@@ -116,7 +105,7 @@ flash drive, mouse or keyboard. It's recommended that:
 **⚠ WARNING: THE SELF-DESTRUCT TRIGGER CAUSES PERMANENT, COMPLETE, AND
 IRREVERSIBLE DATA LOSS.**
 
-The self-destruct trigger (`buskill.selfDestruct`) is designed to make
+The self-destruct trigger (`self-destruct`) is designed to make
 encrypted data permanently unrecoverable. **There is no undo.** Once the LUKS
 keyslots are overwritten, **no passphrase, recovery key, or forensic technique
 can recover the encrypted data.** This includes all your qubes, and personal
@@ -126,8 +115,8 @@ Before enabling the self-destruct trigger:
 
 - Make sure you have current, tested backups of everything you cannot afford to
   lose, stored on a separate device,
-- Test that the trigger configuration is syntactically correct by inspecting
-  the rules file carefully before relying on it,
+- Check the configured trigger with `qvm-features dom0 buskill-trigger` before
+  relying on it,
 - Understand that any accidental disconnection of the BusKill cable (e.g. a
   loose connector, a bump, or pulling on the cable by mistake) will destroy all
   of your data in about 5 seconds,
@@ -148,16 +137,8 @@ laptop**) if your laptop is configured without LUKS FDE.
 
 ### "Denied" notifications
 
-Various notifications may pop-up about denied RPCs:
-- `Denied admin.vm.List from fedora-43-xfce to dom0`: during the installation
-  process,
-- `Denied buskill.LockScreen+lock-screen from sys-usb to sys-gui`: during the
-  dead man's switch disconnecting
-
-These are typically harmless, and appear due to not granting the permission to
-list running qubes, and as a natural consequence, trying to lock all interface
-qubes, even those that do not exist (listing them is not permitted to reduce
-the USB qube's attack surface).
+A notification may pop up about a denied RPC during the installation process, e.g. `Denied admin.vm.List from fedora-43-xfce to dom0`.
+This is harmless and appears because templates are not allowed to list qubes.
 
 ### X11 exclusive lock
 
@@ -189,7 +170,7 @@ from dom0 to sys-gui after the BusKill configuration has been deplyed.
 ### USB qube unresponsive or terminated
 
 The way BusKill operates is that when the cable is disconnected, the USB qube
-sends a request to dom0 to lock the screen, reboot, shut down or destroy the
+notifies dom0, which locks the screen, reboots, shuts down or destroys the
 LUKS header. This is **not** implemented as a heartbeat, which when stopped,
 performs the security response. On the contrary, the USB qube must be
 operational for the request to be sent. This may result in the following:

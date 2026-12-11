@@ -1,0 +1,14 @@
+#!/bin/bash
+
+set -euo pipefail
+
+echo $(($(date +%s) + 30)) > /run/buskill/disarmed-until.tmp
+mv -f /run/buskill/disarmed-until.tmp /run/buskill/disarmed-until
+
+if [ "${1:-}" = "--quiet" ]; then
+    exit 0
+fi
+
+notify-send -t 21000 -i changes-allow "BusKill" "Disarmed for 30 seconds"
+sleep 30
+notify-send -t 5000 -i changes-prevent "BusKill" "BusKill is Armed"
