@@ -7,3 +7,5 @@ export DESTDIR=$(shell pwd)/debian/tmp
 
 override_dh_auto_install:
 	make install-vm
+
+override_dh_auto_build:
