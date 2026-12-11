@@ -15,8 +15,11 @@ else
 fi
 
 case "${trigger}" in
-soft-shutdown) sudo shutdown -h now ;;
-hard-reboot) sudo bash -c "echo b > /proc/sysrq-trigger" ;;
-self-destruct) sudo /usr/bin/buskill-selfdestruct --yes ;;
-*) /usr/bin/buskill-lock-screens ;;
+soft-shutdown) action=(/usr/sbin/shutdown -h now) ;;
+hard-reboot) action=(/usr/bin/bash -c "echo b > /proc/sysrq-trigger") ;;
+self-destruct) action=(/usr/bin/buskill-selfdestruct --yes) ;;
+*) action=(/usr/bin/buskill-lock-screens) ;;
 esac
+
+# Run once at a time and detached from the calling qube
+exec sudo systemd-run --quiet --collect --unit=buskill-action -- "${action[@]}"
