@@ -110,6 +110,8 @@ fi
 
 %files
 %license LICENSE
+%dir /etc/i3
+%dir /etc/i3/config.d
 /etc/i3/config.d/buskill.conf
 /etc/qubes-rpc/buskill.selfDestruct
 /etc/qubes-rpc/buskill.setTriggerTo
