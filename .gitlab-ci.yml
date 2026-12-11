@@ -15,3 +15,15 @@ include:
   project: QubesOS/qubes-continuous-integration
 - file: /devel/gitlab-vm-debian.yml
   project: QubesOS/qubes-continuous-integration
+
+r4.3:test-install:
+  stage: tests
+  tags:
+    - vm-kvm
+  needs:
+    - r4.3:build:host-fc41
+    - r4.3:build:vm-fc44
+  variables:
+    VM_IMAGE: qubes_4.3_64bit_stable.qcow2
+  script:
+    - ci/test-install.sh
