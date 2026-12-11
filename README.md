@@ -20,10 +20,7 @@ The USB qube only notifies dom0 via Qubes RPC, and dom0 runs the trigger it is c
 
 The following packages are built:
 
-- `qubes-buskill-dom0`: files for dom0: Salt formulas, RPC endpoints, udev
-  rules, desktop shortcuts, and keyboard bindings for disarming BusKill, as
-  well as orchestration of the installation across dom0, TemplateVMs, and
-  setting up the USB qube via Salt.
+- `qubes-buskill-dom0`: files for dom0: RPC endpoints, policy, desktop shortcuts, keyboard bindings for disarming BusKill, and Salt states to set up dom0, the USB qube and templates.
 - `qubes-buskill-vm`: files for TemplateVMs (the USB qube and interface qubes):
   the BusKill service, udev rule, and helper scripts,
 - `qubes-buskill`: metapackage that depends on `qubes-buskill-dom0`
@@ -32,10 +29,8 @@ The following packages are built:
 
 ### 1. Enable the Qubes OS contrib repository
 
-BusKill is available through the Qubes OS contrib repository. Follow the
-documentation at
-https://doc.qubes-os.org/en/latest/user/advanced-topics/installing-contributed-packages.html
-to enable it in dom0 before proceeding.
+BusKill is available through the Qubes OS contrib repository.
+Follow the documentation at https://doc.qubes-os.org/en/latest/user/advanced-topics/installing-contributed-packages.html to enable it in dom0, in the template of your USB qube and in the template of your interface qube if it is not dom0.
 
 ### 2. Install the metapackage
 
@@ -45,23 +40,36 @@ Run the command:
 sudo qubes-dom0-update qubes-buskill
 ```
 
-The post-install script will:
+### 3. Apply the Salt states
 
-1. Enable the BusKill Salt top file and apply the dom0 Salt state, which
-   enables the BusKill service on the USB qube.
-2. Apply the VM Salt state inside TemplateVMs, which installs
-   `qubes-buskill-vm`.
-3. Print a notice when complete, reminding you to restart the USB qube (or
-   reboot) so the changes take effect.
+The `buskill-dom0` state enables the BusKill service and adds the `buskill` tag to the qube holding a USB controller.
+It also sets the default trigger and registers the disarm shortcut:
 
-After installation, restart the USB qube or reboot your computer.
+```shell
+sudo qubesctl state.apply buskill-dom0
+```
+
+With several qubes holding a USB controller, or to use another qube, add the `buskill` tag to the qube to use before applying the state.
+Qubes already tagged are used instead of the detected one.
+Do not tag a disposable template, because every disposable created from it inherits the tag.
+
+The `buskill` state installs `qubes-buskill-vm` in the given templates:
+
+```shell
+sudo qubesctl --skip-dom0 --targets=TEMPLATES state.apply buskill
+```
+
+Replace `TEMPLATES` by the templates of your USB qube and of your interface qube if it is not dom0, separated by commas.
+For a disposable such as the default `sys-usb`, use the template of its disposable template, given by `qvm-prefs $(qvm-prefs sys-usb template) template`.
+
+After installation, restart the USB qube and your interface qubes or reboot your computer.
 
 ## Disarming BusKill temporarily
 
-A keyboard shortcut (`Ctrl+Shift+F`) is registered in dom0 to temporarily
+A keyboard shortcut (`Ctrl+Shift+F`) is registered in dom0, or in the GUI qube, to temporarily
 disarm BusKill for 30 seconds - for example, when you need to unplug and replug
 a USB device intentionally. The shortcut is configured for XFCE, KDE Plasma,
-and i3wm during package installation.
+and i3wm by the `buskill-dom0` Salt state.
 During this window, dom0 only locks the screen, whatever the configured trigger.
 
 ## Configuring the trigger
@@ -161,7 +169,7 @@ configuration may override the disarm hotkey. For example:
 - the BusKill configuration has been overwritten and disarm hotkey isn't
   present
 
-If this happens, either reinstall the `qubes-buskill` package or setup the hotkey
+If this happens, either apply the `buskill-dom0` state again or setup the hotkey
 manually.
 
 The same is applicable when a new interface qube is provisioned, e.g. switching
@@ -185,17 +193,17 @@ memory and VCPUs) to partially mitigate the issue.
 
 ## Uninstallation
 
-Run in dom0:
+Run in dom0, with the same `TEMPLATES` as during installation:
 
 ```shell
-sudo dnf remove -y qubes-buskill
+sudo qubesctl --skip-dom0 --targets=TEMPLATES state.apply buskill-uninstall
+sudo qubesctl state.apply buskill-dom0-uninstall
+sudo dnf remove qubes-buskill qubes-buskill-dom0
 ```
 
-The pre-uninstall script disables the BusKill Salt top file, applies the
-uninstall Salt states to remove BusKill from dom0 and the USB qube
-TemplateVM, and stops any running BusKill services.
-
-There's no need to restart the USB qube to complete the uninstallation process.
+The `buskill-dom0-uninstall` state removes the BusKill service and the `buskill` tag from the USB qubes and the disarm shortcut.
+The `buskill-uninstall` state removes `qubes-buskill-vm` from the templates.
+Restart the USB qube to complete the uninstallation process.
 
 ## Further Reading
 

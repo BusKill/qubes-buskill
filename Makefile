@@ -17,7 +17,6 @@ install-dom0:
 	install -m 644 -D buskill/dom0/salt/buskill-uninstall.sls $(DESTDIR)/srv/salt/buskill-uninstall.sls
 	install -m 644 -D buskill/dom0/salt/buskill-dom0.sls $(DESTDIR)/srv/salt/buskill-dom0.sls
 	install -m 644 -D buskill/dom0/salt/buskill-dom0-uninstall.sls $(DESTDIR)/srv/salt/buskill-dom0-uninstall.sls
-	install -m 644 -D buskill/dom0/salt/buskill.top $(DESTDIR)/srv/salt/buskill.top
 	install -m 755 -D contrib/buskill-selfdestruct-diag $(DESTDIR)/usr/bin/buskill-selfdestruct-diag
 	install -m 755 -D buskill/dom0/buskill-set-trigger-to $(DESTDIR)/usr/bin/buskill-set-trigger-to
 
