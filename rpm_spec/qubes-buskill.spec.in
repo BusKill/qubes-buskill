@@ -10,7 +10,7 @@ BuildArch: noarch
 
 Source0: %{name}-%{version}.tar.gz
 
-Requires: qubes-buskill-dom0
+Requires: qubes-buskill-dom0 = %{version}-%{release}
 
 %description
 BusKill is a dead man's switch designed to protect your computer if it is
